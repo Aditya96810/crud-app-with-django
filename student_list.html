@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="{% url 'student_create' %}">+ Add Student</a>
+<table border="1" cellpadding="6">
+  <tr><th>Name</th><th>Email</th><th>Age</th><th>Actions</th></tr>
+  {% for s in students %}
+    <tr>
+      <td>{{ s.name }}</td><td>{{ s.email }}</td><td>{{ s.age }}</td>
+      <td>
+        <a href="{% url 'student_update' s.pk %}">Edit</a> |
+        <a href="{% url 'student_delete' s.pk %}">Delete</a>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="4">No records found</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
